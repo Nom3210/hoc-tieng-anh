@@ -2,7 +2,7 @@
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Học tiếng Anh">
 <title>Nói như người Mỹ</title>
-<meta name="claude:search" content="App học tiếng Anh Mỹ cho người Việt: thẻ từ có tranh minh hoạ vẽ riêng cho từng từ và từng câu, phiên âm và 3 câu ví dụ cho mỗi từ, trên nền phong cảnh, luyện nói theo, chép chính tả, đóng vai, chọn giọng đọc.">
+<meta name="claude:search" content="App học tiếng Anh Mỹ cho người Việt: thẻ từ có tranh minh hoạ vẽ riêng cho từng từ và từng câu, phiên âm và 3 câu ví dụ cho mỗi từ, trên nền phong cảnh, luyện nói theo, chép chính tả, đóng vai, giọng đọc Mỹ nam và nữ thu sẵn.">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Fraunces:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{--a:#27415e;--b:#e9a27c;--h1:#6d6a86;--h2:#3c4a63;--h3:#17222f}
@@ -1127,19 +1127,27 @@ const EX={
 };
 const exOf={};for(const t in EX)for(const[e,v]of D[t].w)if(EX[t][e])exOf[e+'|'+v]=EX[t][e].split('|').map(x=>x.split('='));
 const $=i=>document.getElementById(i),get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let done=get('done',{}),fav=get('fav',{}),sex=get('sex','f'),vn=get('voice',''),rate=get('rate',.95),t=get('topic','Chào hỏi'),tab=0,m=0,i=0;
+let done=get('done',{}),fav=get('fav',{}),sex=get('sex','f'),vn=get('voice2',''),rate=get('rate',.95),t=get('topic','Chào hỏi'),tab=0,m=0,i=0;
 const synth=window.speechSynthesis,F=/samantha|ava|allison|nicky|susan|joelle|noelle|zoe|aria|jenny|zira|female/i,M=/aaron|alex|evan|nathan|tom\b|fred|guy|david|mark|\bmale/i;
 const voices=()=>synth?synth.getVoices().filter(v=>/en[-_]US/i.test(v.lang)&&(F.test(v.name)||M.test(v.name))):[];
 const best=l=>l.find(v=>/premium|enhanced|natural/i.test(v.name+v.voiceURI))||l[0];
 function voice(){const l=voices();return l.find(v=>v.voiceURI===vn)||best(l.filter(v=>(sex==='f'?F:M).test(v.name)))}
-function say(x,r=rate){if(!synth)return;synth.cancel();const u=new SpeechSynthesisUtterance(x),v=voice();u.lang='en-US';u.rate=r;if(v)u.voice=v;synth.speak(u)}
+/* Giọng thu sẵn: mỗi chủ đề một file heart-01.bin / fenrir-01.bin đặt cạnh trang này. Thiếu file thì tự dùng giọng của máy. */
+const VO={f:'heart',m:'fenrir'},PK={},TOP={},au=new Audio();let seq=0,blobUrl='';
+Object.keys(D).forEach((k,n)=>{[...D[k].w,...D[k].s,...D[k].d].forEach(x=>TOP[x[0]]=n);D[k].w.forEach(x=>(exOf[x[0]+'|'+x[1]]||[]).forEach(e=>TOP[e[0].replace(/\*/g,'')]=n))});TOP["Hi there! How's it going?"]=0;
+const SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+function pack(n){const k=VO[sex]+'-'+String(n+1).padStart(2,'0');return PK[k]||(PK[k]={p:fetch(k+'.bin?v=1').then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(b=>{const h=new DataView(b).getUint32(0,true);PK[k].idx=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,h)));PK[k].buf=b;PK[k].at=4+h}).catch(e=>{delete PK[k];throw e})})}
+function hush(){seq++;au.pause();if(synth)synth.cancel()}
+function speak(x,r){if(!synth)return;synth.cancel();const u=new SpeechSynthesisUtterance(x),v=voice();u.lang='en-US';u.rate=r;if(v)u.voice=v;synth.speak(u)}
+function say(x,r=rate){hush();if(vn||TOP[x]===undefined)return speak(x,r);const id=seq,k=pack(TOP[x]),start=()=>{const c=k.idx[x];if(!c)return speak(x,r);URL.revokeObjectURL(blobUrl);blobUrl=URL.createObjectURL(new Blob([k.buf.slice(k.at+c[0],k.at+c[0]+c[1])],{type:'audio/mpeg'}));au.src=blobUrl;au.preservesPitch=true;au.defaultPlaybackRate=au.playbackRate=Math.max(.7,r/.95);au.play().catch(e=>{if(id===seq&&e.name!=='AbortError')speak(x,r)})};
+if(k.idx)start();else{au.src=SIL;au.play().catch(()=>{});k.p.then(()=>{if(id===seq)start()}).catch(()=>{if(id===seq)speak(x,r)})}}
 function el(tag,html,cls,p=$('view')){const e=document.createElement(tag);e.innerHTML=html;if(cls)e.className=cls;p.append(e);return e}
 function btn(h,fn,p,on){const b=el('button',h,'',p);b.onclick=fn;if(on!==undefined)b.setAttribute('aria-pressed',on);return b}
 const norm=x=>x.toLowerCase().replace(/’/g,"'").replace(/[^a-z' ]/g,'').split(/\s+/).filter(Boolean);
 function score(a,g){const l=norm(g);let n=0;const h=a.split(' ').map(w=>{const j=l.indexOf(norm(w)[0]);if(j<0)return'<mark>'+w+'</mark>';l.splice(j,1);n++;return w}).join(' ');return{h,p:Math.round(n/norm(a).length*100)}}
 function mark(k){done[k]=1;put('done',done)}
 function listen(a,o){const R=window.SpeechRecognition||window.webkitSpeechRecognition,no='Micro không dùng được. Bạn nghe rồi nói đuổi theo nha.';if(!R){o.textContent=no;return}const r=new R();r.lang='en-US';o.textContent='Đang nghe…';r.onresult=e=>{const s=score(a,e.results[0][0].transcript);o.innerHTML='Khớp '+s.p+'%: '+s.h;if(s.p>=80)mark(a)};r.onerror=()=>o.textContent=no;try{r.start()}catch(e){o.textContent=no}}
-function go(d){i+=d;if(synth)synth.cancel();draw();scrollTo(0,0)}
+function go(d){i+=d;hush();draw();scrollTo(0,0)}
 function pill(n,max){el('div','<span>'+t+' '+n+'/'+max+'</span><progress max="'+max+'" value="'+n+'"></progress>','pill')}
 function card(list,isFav){if(!list.length){el('div','Chưa lưu từ nào. Bấm hình trái tim ở thẻ từ để lưu.','hero');return}i=(i+list.length)%list.length;const[en,vi]=list[i];pill(i+1,list.length);
 el('div',ART(en,vi)+'<div class="en">'+en+'</div>'+(IPA[en]?'<div>/'+IPA[en]+'/</div>':'')+'<div>'+vi+'</div>','hero');const r=el('div','','row five');
@@ -1154,16 +1162,15 @@ const a=el('div','','row'),o=el('p','');btn(IC.sound+' Nghe',()=>say(en),a);btn(
 if(m===1)btn('Kiểm tra',()=>{const s=score(en,f.value);o.innerHTML='Đúng '+s.p+'%: '+s.h+'<br>'+vi;if(s.p===100)mark(en)},a);else btn(IC.mic+' Nói',()=>listen(en,o),a);
 const n=el('div','','row');btn('‹ Câu trước',()=>go(-1),n);btn('Câu tiếp ›',()=>go(1),n)}
 function topics(){el('h2','Chọn chủ đề');const g=el('div','','grid');Object.keys(D).forEach(k=>{const a=[...D[k].s,...D[k].d];btn(ART(COVER[k],'',k)+k+'<br><small>Đạt '+a.filter(x=>done[x[0]]).length+'/'+a.length+' câu</small>',()=>{t=k;put('topic',k);tab=0;i=0;draw();scrollTo(0,0)},g,k===t)})}
-function settings(){el('h2','Cài đặt');el('p','Giọng đọc');const r=el('div','','row');[['f','Giọng nữ'],['m','Giọng nam']].forEach(([k,n])=>btn(n,()=>{sex=k;vn='';put('sex',k);put('voice','');draw();say("Hi there! How's it going?")},r,sex===k));
-const l=voices().filter(v=>(sex==='f'?F:M).test(v.name)),s=el('select','');l.forEach(v=>s.add(new Option(v.name,v.voiceURI,false,voice()===v)));s.onchange=()=>{vn=s.value;put('voice',vn);say("Hi there! How's it going?")};
-if(!l.length){s.remove();el('p','Máy này không có giọng Mỹ loại đó, app sẽ dùng giọng mặc định.')}
+function settings(){el('h2','Cài đặt');el('p','Giọng đọc');const r=el('div','','row');[['f','Giọng nữ (Heart)'],['m','Giọng nam (Fenrir)']].forEach(([k,n])=>btn(n,()=>{sex=k;vn='';put('sex',k);put('voice2','');draw();say("Hi there! How's it going?")},r,sex===k));
+const l=voices().filter(v=>(sex==='f'?F:M).test(v.name)),s=el('select','');s.setAttribute('aria-label','Nguồn giọng');s.add(new Option('Giọng thu sẵn, tự nhiên nhất','',false,!vn));l.forEach(v=>s.add(new Option('Giọng của máy: '+v.name,v.voiceURI,false,vn===v.voiceURI)));s.onchange=()=>{vn=s.value;put('voice2',vn);say("Hi there! How's it going?")};
 el('p','Tốc độ đọc');const q=el('div','','row');[[.8,'Chậm'],[.95,'Vừa'],[1.1,'Nhanh']].forEach(([v,n])=>btn(n,()=>{rate=v;put('rate',v);draw();say('See you later!')},q,rate===v));
 const u=el('div','','row');btn('Đổi cảnh nền',()=>{c=(c+1)%3;put('color',c);look()},u);btn('Chữ to / nhỏ',()=>{big=!big;put('big',big?1:0);look()},u);
 el('p','Cài lên iPhone: mở bằng Safari, bấm Chia sẻ, chọn Thêm vào MH chính.')}
 let c=+get('color',0),big=!!+get('big',0);function look(){document.documentElement.dataset.c=c;document.documentElement.classList.toggle('big',big)}
-function draw(){$('view').innerHTML='';$('view').className=tab===2?'say':'';if(!D[t])t=Object.keys(D)[0];
+function draw(){if(!vn&&D[t])pack(Object.keys(D).indexOf(t)).p.catch(()=>{});$('view').innerHTML='';$('view').className=tab===2?'say':'';if(!D[t])t=Object.keys(D)[0];
 if(tab===0)card(D[t].w);else if(tab===1)topics();else if(tab===2)practice();else if(tab===3)card(Object.entries(fav),1);else settings();
-$('nav').innerHTML='';[[IC.cards,'Từ vựng'],[IC.grid,'Chủ đề'],[IC.mic,'Luyện nói'],[IC.heart,'Đã lưu'],[IC.gear,'Cài đặt']].forEach(([a,n],k)=>btn('<b>'+a+'</b>'+n,()=>{tab=k;i=0;if(synth)synth.cancel();draw();scrollTo(0,0)},$('nav'),k===tab))}
+$('nav').innerHTML='';[[IC.cards,'Từ vựng'],[IC.grid,'Chủ đề'],[IC.mic,'Luyện nói'],[IC.heart,'Đã lưu'],[IC.gear,'Cài đặt']].forEach(([a,n],k)=>btn('<b>'+a+'</b>'+n,()=>{tab=k;i=0;hush();draw();scrollTo(0,0)},$('nav'),k===tab))}
 let x0=null;addEventListener('touchstart',e=>{x0=e.target.closest('.hero')?e.touches[0].clientX:null},{passive:true});addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60)go(d<0?1:-1)});
 if(synth)synth.onvoiceschanged=()=>{if(tab===4)draw()};look();draw();
 </script></body></html>
