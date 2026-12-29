@@ -2,7 +2,7 @@
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Học tiếng Anh">
 <title>Nói như người Mỹ</title>
-<meta name="claude:search" content="App học tiếng Anh Mỹ cho người Việt: thẻ từ có tranh minh hoạ vẽ riêng cho từng từ và từng câu, trên nền phong cảnh, luyện nói theo, chép chính tả, đóng vai, chọn giọng đọc.">
+<meta name="claude:search" content="App học tiếng Anh Mỹ cho người Việt: thẻ từ có tranh minh hoạ vẽ riêng cho từng từ và từng câu, phiên âm và 3 câu ví dụ cho mỗi từ, trên nền phong cảnh, luyện nói theo, chép chính tả, đóng vai, chọn giọng đọc.">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Fraunces:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{--a:#27415e;--b:#e9a27c;--h1:#6d6a86;--h2:#3c4a63;--h3:#17222f}
@@ -22,8 +22,9 @@ input,select{width:100%;box-sizing:border-box}option{color:#000}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid button{min-height:100px}
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#0b1420f5;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
 nav button{flex:1;border:0;background:none;font-size:.7rem;padding:4px;opacity:.65}nav button[aria-pressed=true]{background:none;color:#fff;opacity:1}nav b{display:block;font-size:1.15rem}
-.art{display:block;width:min(100%,calc(43vh*4/3));margin:0 auto 6px;border-radius:26px;background:#fff;box-shadow:0 10px 28px #0006;font-family:"Be Vietnam Pro",sans-serif;text-shadow:none}
+.art{display:block;width:min(100%,calc(37vh*4/3));margin:0 auto 6px;border-radius:26px;background:#fff;box-shadow:0 10px 28px #0006;font-family:"Be Vietnam Pro",sans-serif;text-shadow:none}
 .five{flex-wrap:nowrap;gap:7px}.five button{flex:1 1 0;min-width:0;padding:8px 2px;white-space:nowrap}.five button:first-child,.five button:last-child{flex-grow:1.7}.say .art{width:min(100%,calc(34vh*4/3))}.say .hero{min-height:0;margin-top:8px}.say .row{margin:8px 0}
+.exh{font-size:1rem;font-weight:600;margin:20px 0 8px}.exs{display:grid;gap:8px}.exs button{display:flex;gap:12px;align-items:center;text-align:left;background:#0b1420b8;padding:12px 14px;text-shadow:none}.exs .ic{flex:none}.exs span span{display:block;font-size:1.08rem;line-height:1.35}.exs b{color:#ffd76a;font-weight:600}.exs small{display:block;font-size:.92rem;color:#dfe6f0;margin-top:3px}
 .grid .art{border-radius:14px;margin-bottom:8px;box-shadow:none}.grid button{padding:8px 8px 10px}
 .ic{width:1.45em;height:1.45em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.36em}.on .ic{fill:currentColor}
 input::placeholder{color:#ffffffc0}
@@ -876,7 +877,255 @@ cards:ic('<rect x="3" y="6" width="13" height="15" rx="2.5"/><path d="M8 3h10a3 
 mic:ic('<rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22"/>'),heart:ic('<path d="M12 20.5C2 13.500 3.500 5 8.500 4.500 10.500 4.400 12 6.500 12 6.500s1.500-2.100 3.500-2C20.500 5 22 13.500 12 20.500z"/>'),
 gear:ic('<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.800"/><circle cx="8" cy="17" r="2.800"/>'),sound:ic('<path d="M4 9.500v5h3.500L13 19V5L7.500 9.500zM16.500 9a4.500 4.500 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/>'),
 slow:ic('<path d="M3 16a7.500 7.500 0 0 1 15 0zM18 15c0-3 4-3.500 4-.8 0 1.300-1 1.800-4 1.800M6.500 16v3M14.500 16v3M8 12.500l2.500-2.500 2.500 2.500"/>')};
-const IPA={hello:'həˈloʊ','thank you':'ˈθæŋk juː',sorry:'ˈsɑːri',please:'pliːz','excuse me':'ɪkˈskjuːz miː',goodbye:'ɡʊdˈbaɪ',cart:'kɑːrt',aisle:'aɪl',receipt:'rɪˈsiːt',cash:'kæʃ','on sale':'ɑːn seɪl','check out':'tʃek aʊt',appointment:'əˈpɔɪntmənt',prescription:'prɪˈskrɪpʃən',allergic:'əˈlɜːrdʒɪk',dizzy:'ˈdɪzi','chest pain':'tʃest peɪn',interpreter:'ɪnˈtɜːrprətər',trivet:'ˈtrɪvət',stopper:'ˈstɑːpər',gasket:'ˈɡæskət',lid:'lɪd',plunger:'ˈplʌndʒər',outlet:'ˈaʊtlet',caulk:'kɔːk'};
+const IPA={"hello":"həˈloʊ","thank you":"ˈθæŋk juː","sorry":"ˈsɑːri","please":"pliːz","excuse me":"ɪkˈskjuːz mi","goodbye":"ˌɡʊdˈbaɪ","nice":"naɪs","welcome":"ˈwelkəm","sure":"ʃʊr","maybe":"ˈmeɪbi","neighbor":"ˈneɪbər","busy":"ˈbɪzi","tired":"ˈtaɪərd","catch up":"kætʃ ʌp","drop by":"drɑːp baɪ","hang out":"hæŋ aʊt","cart":"kɑːrt","aisle":"aɪl","receipt":"rɪˈsiːt","cash":"kæʃ","on sale":"ɑːn seɪl","check out":"tʃek aʊt","produce":"ˈproʊduːs","dairy":"ˈderi","frozen food":"ˈfroʊzn fuːd","bakery":"ˈbeɪkəri","coupon":"ˈkuːpɑːn","cashier":"kæˈʃɪr","refund":"ˈriːfʌnd","exchange":"ɪksˈtʃeɪndʒ","expired":"ɪkˈspaɪərd","shopping list":"ˈʃɑːpɪŋ lɪst","appointment":"əˈpɔɪntmənt","prescription":"prɪˈskrɪpʃən","allergic":"əˈlɜːrdʒɪk","dizzy":"ˈdɪzi","chest pain":"tʃest peɪn","interpreter":"ɪnˈtɜːrprətər","fever":"ˈfiːvər","cough":"kɔːf","sore throat":"sɔːr θroʊt","headache":"ˈhedeɪk","blood pressure":"ˈblʌd ˌpreʃər","diabetes":"ˌdaɪəˈbiːtiːz","pharmacy":"ˈfɑːrməsi","insurance":"ɪnˈʃʊrəns","refill":"ˈriːfɪl","emergency room":"ɪˈmɜːrdʒənsi ruːm","dish rack":"ˈdɪʃ ræk","sink strainer":"ˈsɪŋk ˌstreɪnər","trivet":"ˈtrɪvət","oven mitt":"ˈʌvən mɪt","wipe down":"waɪp daʊn","rinse off":"rɪns ɔːf","put away":"pʊt əˈweɪ","run out of":"rʌn aʊt əv","faucet":"ˈfɔːsɪt","cutting board":"ˈkʌtɪŋ bɔːrd","ladle":"ˈleɪdl","spatula":"ˈspætʃələ","colander":"ˈkɑːləndər","leftovers":"ˈleftˌoʊvərz","heat up":"hiːt ʌp","chop up":"tʃɑːp ʌp","boil over":"bɔɪl ˈoʊvər","clean up":"kliːn ʌp","stopper":"ˈstɑːpər","gasket":"ˈɡæskɪt","lid":"lɪd","leak out":"liːk aʊt","screw on":"skruː ɑːn","unscrew":"ˌʌnˈskruː","take apart":"teɪk əˈpɑːrt","worn out":"ˌwɔːrn ˈaʊt","toilet flapper":"ˈtɔɪlət ˌflæpər","plunger":"ˈplʌndʒər","hair catcher":"ˈher ˌkætʃər","shower head":"ˈʃaʊər hed","clog up":"klɑːɡ ʌp","hang up":"hæŋ ʌp","clean out":"kliːn aʊt","dry off":"draɪ ɔːf","faucet handle":"ˈfɔːsɪt ˌhændl","bath mat":"ˈbæθ mæt","towel rack":"ˈtaʊəl ræk","razor":"ˈreɪzər","floss":"flɔːs","mouthwash":"ˈmaʊθwɔːʃ","wash up":"wɔːʃ ʌp","run out":"rʌn aʊt","wipe off":"waɪp ɔːf","drain":"dreɪn","outlet":"ˈaʊtlet","power strip":"ˈpaʊər strɪp","zip tie":"ˈzɪp taɪ","caulk":"kɔːk","plug in":"plʌɡ ɪn","figure out":"ˈfɪɡjər aʊt","tighten up":"ˈtaɪtn ʌp","pick up":"pɪk ʌp","menu":"ˈmenjuː","appetizer":"ˈæpɪtaɪzər","entree":"ˈɑːntreɪ","dessert":"dɪˈzɜːrt","server":"ˈsɜːrvər","reservation":"ˌrezərˈveɪʃn","tip":"tɪp","bill":"bɪl","to go":"tə ɡoʊ","for here":"fər hɪr","napkin":"ˈnæpkɪn","fork":"fɔːrk","spoon":"spuːn","straw":"strɔː","spicy":"ˈspaɪsi","mild":"maɪld","sweet":"swiːt","sour":"ˈsaʊər","salty":"ˈsɔːlti","well done":"ˌwel ˈdʌn","rare":"rer","on the side":"ɑːn ðə saɪd","split the bill":"splɪt ðə bɪl","shift":"ʃɪft","overtime":"ˈoʊvərtaɪm","paycheck":"ˈpeɪtʃek","boss":"bɔːs","coworker":"ˈkoʊwɜːrkər","break":"breɪk","day off":"ˌdeɪ ˈɔːf","schedule":"ˈskedʒuːl","application":"ˌæplɪˈkeɪʃn","interview":"ˈɪntərvjuː","hire":"ˈhaɪər","quit":"kwɪt","promotion":"prəˈmoʊʃn","raise":"reɪz","deadline":"ˈdedlaɪn","meeting":"ˈmiːtɪŋ","clock in":"klɑːk ɪn","clock out":"klɑːk aʊt","call in sick":"kɔːl ɪn sɪk","fill in":"fɪl ɪn","sign up":"saɪn ʌp","hand in":"hænd ɪn","take over":"teɪk ˈoʊvər","wrap up":"ræp ʌp","gas station":"ˈɡæs ˌsteɪʃn","fill up":"fɪl ʌp","flat tire":"ˌflæt ˈtaɪər","trunk":"trʌŋk","hood":"hʊd","windshield":"ˈwɪndʃiːld","seat belt":"ˈsiːt belt","turn signal":"ˈtɜːrn ˌsɪɡnəl","freeway":"ˈfriːweɪ","exit":"ˈeksɪt","lane":"leɪn","traffic":"ˈtræfɪk","parking lot":"ˈpɑːrkɪŋ lɑːt","ticket":"ˈtɪkɪt","license":"ˈlaɪsns","registration":"ˌredʒɪˈstreɪʃn","pull over":"pʊl ˈoʊvər","drop off":"drɑːp ɔːf","back up":"bæk ʌp","slow down":"sloʊ daʊn","oil change":"ˈɔɪl tʃeɪndʒ","tow truck":"ˈtoʊ trʌk","crosswalk":"ˈkrɔːswɔːk","shirt":"ʃɜːrt","sweater":"ˈswetər","hoodie":"ˈhʊdi","jeans":"dʒiːnz","shorts":"ʃɔːrts","socks":"sɑːks","sneakers":"ˈsniːkərz","sandals":"ˈsændlz","sleeve":"sliːv","collar":"ˈkɑːlər","zipper":"ˈzɪpər","button":"ˈbʌtn","pocket":"ˈpɑːkɪt","belt":"belt","hanger":"ˈhæŋər","fitting room":"ˈfɪtɪŋ ruːm","try on":"traɪ ɑːn","put on":"pʊt ɑːn","take off":"teɪk ɔːf","fold":"foʊld","laundry":"ˈlɔːndri","detergent":"dɪˈtɜːrdʒənt","dryer":"ˈdraɪər","stain":"steɪn","wake up":"weɪk ʌp","get up":"ɡet ʌp","turn on":"tɜːrn ɑːn","turn off":"tɜːrn ɔːf","look for":"lʊk fɔːr","look after":"lʊk ˈæftər","give up":"ɡɪv ʌp","find out":"faɪnd aʊt","come over":"kʌm ˈoʊvər","go over":"ɡoʊ ˈoʊvər","run into":"rʌn ˈɪntuː","set up":"set ʌp","work out":"wɜːrk aʊt","calm down":"kɑːm daʊn","hold on":"hoʊld ɑːn","call back":"kɔːl bæk","show up":"ʃoʊ ʌp","grow up":"ɡroʊ ʌp","break down":"breɪk daʊn","bring up":"brɪŋ ʌp","put off":"pʊt ɔːf","fill out":"fɪl aʊt","check on":"tʃek ɑːn","throw away":"θroʊ əˈweɪ"};
+/* Ví dụ: EX[chủ đề][từ] = 3 câu 'Anh=Việt', chữ giữa hai dấu * được tô đậm */
+const EX={
+"Chào hỏi": {
+"hello": "*Hello*, is anyone home?=Xin chào, có ai ở nhà không?|Say *hello* to your mom for me.=Cho tui gửi lời chào mẹ bạn nha.|*Hello*, this is Lan calling.=Alô, Lan gọi đây ạ.",
+"thank you": "*Thank you* for your help.=Cảm ơn bạn đã giúp.|*Thank you* so much for the ride.=Cảm ơn nhiều vì đã chở tui.|No, *thank you*. I'm full.=Thôi, cảm ơn. Tui no rồi.",
+"sorry": "*Sorry* I'm late.=Xin lỗi, tui tới trễ.|I'm *sorry*, I didn't hear you.=Xin lỗi, tui không nghe rõ.|I'm so *sorry* for your loss.=Tui xin chia buồn với gia đình bạn.",
+"please": "Could you help me, *please*?=Bạn làm ơn giúp tui được không?|*Please* have a seat.=Mời bạn ngồi.|Two coffees, *please*.=Cho tui hai ly cà phê.",
+"excuse me": "*Excuse me*, is this seat taken?=Xin lỗi, ghế này có ai ngồi chưa?|*Excuse me*, can I get by?=Xin phép cho tui đi qua.|*Excuse me*, you dropped this.=Bạn ơi, bạn làm rớt cái này nè.",
+"goodbye": "I just came to say *goodbye*.=Tui ghé để chào tạm biệt.|She left without saying *goodbye*.=Cô ấy đi mà không chào ai.|Give Grandma a hug *goodbye*.=Ôm tạm biệt bà đi con.",
+"nice": "That's really *nice* of you.=Bạn tử tế quá.|Our neighbors are very *nice*.=Hàng xóm nhà tui dễ thương lắm.|Be *nice* to your sister.=Đối xử tốt với em gái đi con.",
+"welcome": "You're *welcome*.=Không có chi.|*Welcome* to our home!=Chào mừng tới nhà tụi tui!|You're always *welcome* here.=Lúc nào bạn tới cũng được.",
+"sure": "*Sure*, no problem.=Được chứ, không sao.|Are you *sure* about that?=Bạn chắc không?|I'm not *sure* where it is.=Tui không chắc nó ở đâu.",
+"maybe": "*Maybe* we can go tomorrow.=Có lẽ mai mình đi được.|*Maybe* she forgot.=Chắc cô ấy quên rồi.|*Maybe* later. I'm busy now.=Để lát nữa đi. Giờ tui bận.",
+"neighbor": "Our new *neighbor* is from Texas.=Hàng xóm mới của mình từ Texas tới.|I borrowed a ladder from my *neighbor*.=Tui mượn cái thang của hàng xóm.|The *neighbors* are having a party.=Hàng xóm đang mở tiệc.",
+"busy": "Are you *busy* right now?=Giờ bạn có bận không?|I've been really *busy* this week.=Tuần này tui bận quá trời.|The store gets *busy* on weekends.=Cuối tuần tiệm đông lắm.",
+"tired": "I'm *tired*. I'm going to bed.=Tui mệt rồi. Tui đi ngủ đây.|You look *tired* today.=Hôm nay nhìn bạn mệt quá.|I'm *tired* of eating leftovers.=Tui ngán ăn đồ cũ rồi.",
+"catch up": "Let's get coffee and *catch up*.=Đi cà phê hàn huyên đi.|We *caught up* over lunch.=Tụi tui ăn trưa rồi kể chuyện cho nhau nghe.|Go ahead. I'll *catch up* with you.=Đi trước đi, tui theo kịp mà.",
+"drop by": "*Drop by* anytime you want.=Muốn ghé lúc nào thì ghé.|I'll *drop by* after work.=Tan làm tui ghé qua.|My cousin *dropped by* yesterday.=Hôm qua đứa em họ ghé chơi.",
+"hang out": "Do you want to *hang out* tonight?=Tối nay đi chơi không?|We just *hung out* at home.=Tụi tui chỉ ở nhà chơi thôi.|The kids are *hanging out* in the backyard.=Tụi nhỏ đang chơi ở sân sau."
+},
+"Đi chợ": {
+"cart": "Can you grab a *cart*?=Bạn lấy xe đẩy giùm được không?|Put the milk in the *cart*.=Bỏ sữa vô xe đẩy đi.|Please return your *cart* here.=Vui lòng trả xe đẩy ở đây.",
+"aisle": "The rice is in *aisle* five.=Gạo ở dãy số 5.|Which *aisle* is the bread in?=Bánh mì ở dãy nào vậy?|There's a spill in *aisle* two.=Dãy số 2 có đồ bị đổ.",
+"receipt": "Would you like your *receipt*?=Anh chị có lấy hóa đơn không?|You need the *receipt* to return it.=Phải có hóa đơn mới trả hàng được.|I lost my *receipt*.=Tui làm mất hóa đơn rồi.",
+"cash": "I only have *cash* on me.=Tui chỉ có tiền mặt thôi.|Are you paying with *cash* or card?=Anh chị trả tiền mặt hay thẻ?|I need to get some *cash* from the ATM.=Tui cần ra máy ATM rút tiền mặt.",
+"on sale": "Chicken is *on sale* this week.=Tuần này thịt gà giảm giá.|I got these shoes *on sale*.=Tui mua đôi giày này lúc giảm giá.|I'll wait until it goes *on sale*.=Tui đợi chừng nào giảm giá mới mua.",
+"check out": "I'm ready to *check out*.=Tui tính tiền được rồi.|You can *check out* at register three.=Anh chị tính tiền ở quầy số 3 nha.|It took forever to *check out*.=Đợi tính tiền lâu quá trời.",
+"produce": "The *produce* here is really fresh.=Rau trái ở đây tươi lắm.|The *produce* section is on your left.=Khu rau trái ở bên tay trái.|I buy *produce* at the farmers market.=Tui mua rau trái ở chợ nông sản.",
+"dairy": "Eggs are next to the *dairy* section.=Trứng nằm kế khu đồ sữa.|I can't eat *dairy*.=Tui không ăn được đồ làm từ sữa.|Is this *dairy*-free?=Món này không có sữa phải không?",
+"frozen food": "*Frozen food* is in the last aisle.=Đồ đông lạnh ở dãy cuối.|We eat a lot of *frozen food*.=Nhà tui ăn đồ đông lạnh nhiều.|Put the *frozen food* away first.=Cất đồ đông lạnh trước đi.",
+"bakery": "I ordered a cake from the *bakery*.=Tui đặt bánh kem ở tiệm bánh.|The *bakery* opens at six.=Tiệm bánh mở cửa lúc 6 giờ.|It smells so good in this *bakery*.=Trong tiệm bánh này thơm quá.",
+"coupon": "I have a *coupon* for this.=Tui có phiếu giảm giá cho món này.|Does this *coupon* still work?=Phiếu này còn xài được không?|This *coupon* saves you five dollars.=Phiếu này bớt được 5 đô.",
+"cashier": "The *cashier* gave me the wrong change.=Thu ngân thối tiền sai cho tui.|Ask the *cashier* for a bag.=Hỏi thu ngân xin cái túi đi.|She works as a *cashier* at Target.=Cô ấy làm thu ngân ở Target.",
+"refund": "Can I get a *refund*?=Tui xin hoàn tiền được không?|The *refund* will go back to your card.=Tiền sẽ được hoàn lại vào thẻ.|They don't give *refunds* on sale items.=Đồ giảm giá thì họ không hoàn tiền.",
+"exchange": "I'd like to *exchange* this for a medium.=Tui muốn đổi cái này lấy cỡ M.|You have 30 days to *exchange* it.=Anh chị có 30 ngày để đổi.|Can I *exchange* it without a receipt?=Không có hóa đơn đổi được không?",
+"expired": "This milk is *expired*.=Sữa này hết hạn rồi.|My coupon *expired* yesterday.=Phiếu giảm giá của tui hết hạn hôm qua.|Throw out anything that's *expired*.=Cái gì hết hạn thì bỏ đi.",
+"shopping list": "I left my *shopping list* at home.=Tui để quên danh sách mua đồ ở nhà.|Add eggs to the *shopping list*.=Ghi thêm trứng vô danh sách đi.|What's on your *shopping list*?=Trong danh sách của bạn có gì?"
+},
+"Bác sĩ & khẩn cấp": {
+"appointment": "I'd like to make an *appointment*.=Tui muốn đặt lịch hẹn.|My *appointment* is at ten thirty.=Lịch hẹn của tui lúc 10 giờ rưỡi.|I need to cancel my *appointment*.=Tui cần hủy lịch hẹn.",
+"prescription": "I'm here to pick up a *prescription*.=Tui tới lấy thuốc theo toa.|Do I need a *prescription* for this?=Thuốc này có cần toa không?|The doctor wrote me a new *prescription*.=Bác sĩ kê toa mới cho tui.",
+"allergic": "I'm *allergic* to peanuts.=Tui bị dị ứng đậu phộng.|Are you *allergic* to any medication?=Bác có dị ứng thuốc nào không?|She's *allergic* to cats.=Cô ấy dị ứng với mèo.",
+"dizzy": "I feel *dizzy* when I stand up.=Tui đứng lên là chóng mặt.|This medicine makes me *dizzy*.=Thuốc này làm tui chóng mặt.|Sit down if you feel *dizzy*.=Thấy chóng mặt thì ngồi xuống.",
+"chest pain": "My dad is having *chest pain*.=Ba tui đang bị đau ngực.|Call 911 if you have *chest pain*.=Bị đau ngực thì gọi 911.|The *chest pain* started an hour ago.=Cơn đau ngực bắt đầu cách đây một tiếng.",
+"interpreter": "Can I have an *interpreter*, please?=Cho tui xin thông dịch viên được không?|The *interpreter* is on the phone.=Thông dịch viên đang ở trên điện thoại.|Is the *interpreter* free?=Thông dịch viên có miễn phí không?",
+"fever": "He has a high *fever*.=Nó bị sốt cao.|My *fever* went down this morning.=Sáng nay tui hạ sốt rồi.|Do you have a *fever* or a cough?=Bác có bị sốt hay ho không?",
+"cough": "I've had this *cough* for two weeks.=Tui ho hai tuần nay rồi.|Do you have anything for a *cough*?=Ở đây có thuốc ho không?|Cover your mouth when you *cough*.=Ho thì che miệng lại.",
+"sore throat": "I woke up with a *sore throat*.=Tui ngủ dậy thì bị đau họng.|Hot tea helps my *sore throat*.=Uống trà nóng tui đỡ đau họng.|My *sore throat* is getting worse.=Họng tui càng ngày càng đau.",
+"headache": "I have a terrible *headache*.=Tui nhức đầu dữ lắm.|This noise is giving me a *headache*.=Tiếng ồn này làm tui nhức đầu.|Do you get *headaches* often?=Bác có hay nhức đầu không?",
+"blood pressure": "Let me check your *blood pressure*.=Để tôi đo huyết áp cho bác.|My *blood pressure* is a little high.=Huyết áp tui hơi cao.|I take medicine for my *blood pressure*.=Tui có uống thuốc huyết áp.",
+"diabetes": "My mom has *diabetes*.=Mẹ tui bị tiểu đường.|*Diabetes* runs in my family.=Nhà tui có nhiều người bị tiểu đường.|I check my blood sugar because I have *diabetes*.=Tui đo đường huyết vì bị tiểu đường.",
+"pharmacy": "Which *pharmacy* do you use?=Bác hay lấy thuốc ở nhà thuốc nào?|The *pharmacy* closes at nine.=Nhà thuốc đóng cửa lúc 9 giờ.|I'm going to the *pharmacy* to get my pills.=Tui ra nhà thuốc lấy thuốc.",
+"insurance": "Here's my *insurance* card.=Thẻ bảo hiểm của tui đây.|Does my *insurance* cover this?=Bảo hiểm của tui có trả cái này không?|I don't have *insurance* right now.=Hiện tui không có bảo hiểm.",
+"refill": "I have two *refills* left.=Tui còn được lấy thuốc thêm hai lần.|I'm out of pills. I need a *refill*.=Tui hết thuốc rồi. Tui cần lấy thêm.|Call the pharmacy for a *refill*.=Gọi nhà thuốc để lấy thêm thuốc.",
+"emergency room": "We took him to the *emergency room*.=Tụi tui đưa ông ấy vô phòng cấp cứu.|Where's the *emergency room*?=Phòng cấp cứu ở đâu?|I waited four hours in the *emergency room*.=Tui đợi ở phòng cấp cứu bốn tiếng."
+},
+"Bếp": {
+"dish rack": "Put the plates in the *dish rack*.=Úp dĩa lên kệ chén đi.|The *dish rack* is full.=Kệ úp chén đầy rồi.|We need a bigger *dish rack*.=Mình cần cái kệ chén lớn hơn.",
+"sink strainer": "Empty the *sink strainer* after you wash up.=Rửa chén xong thì đổ rác trong lưới lọc nha.|The *sink strainer* catches the food scraps.=Lưới lọc giữ lại vụn thức ăn.|I bought a new *sink strainer* for two dollars.=Tui mua cái lưới lọc mới có hai đô.",
+"trivet": "Put a *trivet* under that hot pot.=Lót miếng lót dưới cái nồi nóng đi.|Do we have a *trivet*?=Nhà mình có miếng lót nồi không?|I burned the table because I didn't use a *trivet*.=Tui làm cháy mặt bàn vì không lót nồi.",
+"oven mitt": "Use an *oven mitt*. It's hot!=Đeo găng tay vô. Nóng đó!|Where are the *oven mitts*?=Găng tay cách nhiệt đâu rồi?|This *oven mitt* has a hole in it.=Cái găng tay này bị lủng rồi.",
+"wipe down": "I'm gonna *wipe down* the counter.=Để tui lau mặt bếp.|*Wipe* the table *down* before dinner.=Lau bàn trước khi ăn tối đi.|She *wipes down* the stove every night.=Tối nào bà ấy cũng lau bếp.",
+"rinse off": "*Rinse off* the apples first.=Rửa sơ mấy trái táo trước đi.|*Rinse* the soap *off* with warm water.=Xả sạch xà bông bằng nước ấm.|I just need to *rinse* this plate *off*.=Tui chỉ cần tráng cái dĩa này thôi.",
+"put away": "Please *put away* the clean dishes.=Cất chén sạch đi giùm.|*Put* the milk *away* or it'll go bad.=Cất sữa đi kẻo hư.|I already *put* everything *away*.=Tui cất hết rồi.",
+"run out of": "We *ran out of* eggs.=Nhà mình hết trứng rồi.|Buy some before we *run out of* it.=Mua thêm trước khi hết.|I'm *running out of* time.=Tui sắp hết giờ rồi.",
+"faucet": "The *faucet* is dripping.=Vòi nước bị nhỏ giọt.|Turn off the *faucet*, please.=Khóa vòi nước lại giùm.|We need to replace the kitchen *faucet*.=Mình phải thay vòi nước trong bếp.",
+"cutting board": "Use a different *cutting board* for meat.=Cắt thịt thì xài thớt khác nha.|Wash the *cutting board* with hot water.=Rửa thớt bằng nước nóng.|This *cutting board* is too small.=Cái thớt này nhỏ quá.",
+"ladle": "Hand me the *ladle*, please.=Đưa tui cái vá đi.|Use the *ladle* to serve the soup.=Lấy vá múc canh.|The *ladle* is in the top drawer.=Cái vá ở ngăn kéo trên cùng.",
+"spatula": "Flip the egg with a *spatula*.=Lấy xẻng lật trứng đi.|Don't use a metal *spatula* on that pan.=Đừng xài xẻng kim loại với cái chảo đó.|The *spatula* melted on the stove.=Cái xẻng bị chảy trên bếp rồi.",
+"colander": "Drain the noodles in a *colander*.=Đổ mì ra rổ cho ráo nước.|Wash the vegetables in the *colander*.=Rửa rau trong cái rổ.|Put the *colander* in the sink first.=Để cái rổ vô bồn rửa trước.",
+"leftovers": "We have *leftovers* from last night.=Còn đồ ăn tối hôm qua.|I'm having *leftovers* for lunch.=Trưa nay tui ăn đồ còn lại.|Put the *leftovers* in the fridge.=Cất đồ ăn dư vô tủ lạnh đi.",
+"heat up": "I'll *heat up* the soup.=Để tui hâm canh.|Can you *heat* this *up* for me?=Hâm cái này giùm tui được không?|It takes two minutes to *heat up*.=Hâm hai phút là nóng.",
+"chop up": "*Chop up* some garlic for me.=Bằm ít tỏi giùm tui.|I *chopped* the carrots *up* really small.=Tui xắt cà rốt nhỏ xíu.|Can you help me *chop up* the vegetables?=Xắt rau phụ tui được không?",
+"boil over": "Watch the pot so it doesn't *boil over*.=Canh cái nồi kẻo nó trào.|The soup *boiled over* on the stove.=Canh trào ra bếp rồi.|Take the lid off or it'll *boil over*.=Mở nắp ra không thôi nó trào.",
+"clean up": "Let's *clean up* the kitchen.=Mình dọn bếp đi.|You made the mess, so you *clean* it *up*.=Ai bày thì người đó dọn.|I'll *clean up* after dinner.=Ăn tối xong tui dọn."
+},
+"Bình giữ nhiệt": {
+"stopper": "I lost the *stopper* for my thermos.=Tui làm mất cái nút vặn của bình rồi.|Push the button on the *stopper* to pour.=Bấm cái nút trên nắp trong để rót.|Take the *stopper* out before you wash it.=Lấy cái nút ra trước khi rửa.",
+"gasket": "I need a replacement *gasket*.=Tui cần cái gioăng thay thế.|The *gasket* goes inside the lid.=Gioăng nằm bên trong nắp.|It leaks because the *gasket* is missing.=Nó rỉ vì bị mất cái gioăng.",
+"lid": "Put the *lid* back on.=Đậy nắp lại đi.|The *lid* is stuck. I can't open it.=Nắp bị kẹt, tui mở không ra.|This *lid* doesn't fit.=Cái nắp này không vừa.",
+"leak out": "Water keeps *leaking out*.=Nước cứ rỉ ra hoài.|The soup *leaked out* in my bag.=Canh rỉ ra trong túi tui rồi.|Close it tight so nothing *leaks out*.=Đóng chặt để không bị rỉ.",
+"screw on": "*Screw* the cap *on* tightly.=Vặn nắp cho chặt.|The lid *screws on* like this.=Cái nắp vặn vô như vầy.|I can't get it to *screw on* right.=Tui vặn hoài mà nó không khớp.",
+"unscrew": "*Unscrew* the lid slowly. It's hot.=Vặn nắp ra từ từ, nóng đó.|Can you *unscrew* this for me?=Vặn cái này ra giùm tui được không?|I *unscrewed* the old light bulb.=Tui vặn cái bóng đèn cũ ra rồi.",
+"take apart": "I *took* it *apart* to clean it.=Tui tháo nó ra để rửa.|Don't *take* the fan *apart*.=Đừng có tháo cây quạt ra.|It's easy to *take apart*.=Cái này dễ tháo lắm.",
+"worn out": "These shoes are *worn out*.=Đôi giày này mòn hết rồi.|The rubber seal is *worn out*.=Miếng cao su làm kín bị mòn rồi.|I'm *worn out* after work.=Đi làm về tui mệt lả."
+},
+"Phòng tắm": {
+"toilet flapper": "The *toilet flapper* doesn't close all the way.=Cái van trong két nước không đóng kín.|A new *toilet flapper* costs about ten dollars.=Cái van mới khoảng mười đô.|He showed me how to change the *toilet flapper*.=Ổng chỉ tui cách thay van két nước.",
+"plunger": "The toilet is clogged. Get the *plunger*.=Bồn cầu nghẹt rồi. Lấy cây thông đi.|Keep a *plunger* next to the toilet.=Để sẵn cây thông cạnh bồn cầu.|I tried the *plunger*, but it didn't work.=Tui thụt thử rồi mà không được.",
+"hair catcher": "Clean the *hair catcher* once a week.=Mỗi tuần dọn lưới chặn tóc một lần.|This *hair catcher* fits over the drain.=Cái lưới này úp vừa lên lỗ cống.|We need a *hair catcher* in the shower.=Phòng tắm cần cái lưới chặn tóc.",
+"shower head": "The *shower head* is clogged.=Đầu vòi sen bị nghẹt.|I love this new *shower head*.=Tui thích đầu vòi sen mới này ghê.|He's too tall for the *shower head*.=Ổng cao quá so với cái vòi sen.",
+"clog up": "Grease will *clog up* the sink.=Dầu mỡ sẽ làm nghẹt bồn rửa.|Wet wipes *clog up* the toilet.=Khăn ướt làm nghẹt bồn cầu.|The drain is *clogged up* again.=Cống lại nghẹt nữa rồi.",
+"hang up": "*Hang up* your coat.=Treo áo khoác lên đi.|I *hung* the towels *up* to dry.=Tui treo khăn lên cho khô rồi.|Don't *hang up*. I'm still here.=Đừng cúp máy, tui còn nghe nè.",
+"clean out": "I need to *clean out* the fridge.=Tui phải dọn sạch tủ lạnh.|We *cleaned out* the garage last weekend.=Cuối tuần rồi tụi tui dọn nhà xe.|*Clean* the drawer *out* and wipe it down.=Dọn hết ngăn kéo rồi lau đi.",
+"dry off": "*Dry off* before you come inside.=Lau khô người rồi hẵng vô nhà.|Use this towel to *dry off*.=Lấy khăn này lau cho khô.|Let me *dry* the dog *off*.=Để tui lau khô con chó.",
+"faucet handle": "The *faucet handle* is loose.=Tay vặn vòi nước bị lỏng.|Turn the *faucet handle* to the left for hot.=Vặn tay vòi qua trái là nước nóng.|The *faucet handle* came off in my hand.=Tay vặn vòi rớt ra trong tay tui luôn.",
+"bath mat": "Step on the *bath mat* so you don't slip.=Bước lên thảm kẻo trượt.|The *bath mat* is soaking wet.=Thảm phòng tắm ướt nhẹp.|I wash the *bath mat* every week.=Tuần nào tui cũng giặt thảm phòng tắm.",
+"towel rack": "Hang it on the *towel rack*.=Treo lên thanh treo khăn đi.|The *towel rack* fell off the wall.=Thanh treo khăn rớt khỏi tường rồi.|Can you put up a *towel rack* here?=Gắn thanh treo khăn ở đây được không?",
+"razor": "This *razor* is dull.=Dao cạo này lụt rồi.|Be careful, the *razor* is sharp.=Coi chừng, dao cạo bén đó.|I need new *razor* blades.=Tui cần lưỡi dao cạo mới.",
+"floss": "You should *floss* every day.=Bạn nên xỉa răng bằng chỉ mỗi ngày.|Do we have any *floss* left?=Còn chỉ nha khoa không?|My gums bleed when I *floss*.=Tui xài chỉ nha khoa là chảy máu nướu.",
+"mouthwash": "This *mouthwash* burns.=Nước súc miệng này cay quá.|Don't swallow the *mouthwash*.=Đừng nuốt nước súc miệng.|I use *mouthwash* before bed.=Tui súc miệng trước khi ngủ.",
+"wash up": "*Wash up* before dinner.=Rửa tay rửa mặt rồi ăn cơm.|I need to *wash up* first.=Tui phải rửa ráy trước đã.|He's *washing up* in the bathroom.=Ổng đang rửa ráy trong phòng tắm.",
+"run out": "We're about to *run out* of shampoo.=Nhà sắp hết dầu gội rồi.|The hot water *ran out*.=Hết nước nóng rồi.|Buy more before it *runs out*.=Mua thêm trước khi hết.",
+"wipe off": "*Wipe off* the mirror, please.=Lau cái gương giùm.|*Wipe* that toothpaste *off* your face.=Lau kem đánh răng trên mặt đi kìa.|This stain won't *wipe off*.=Vết này lau không ra.",
+"drain": "The *drain* smells bad.=Lỗ thoát nước hôi quá.|My ring fell down the *drain*.=Chiếc nhẫn của tui rớt xuống cống rồi.|Don't pour oil down the *drain*.=Đừng đổ dầu xuống cống."
+},
+"Sửa đồ trong nhà": {
+"outlet": "Is there an *outlet* near the bed?=Gần giường có ổ cắm không?|This *outlet* doesn't work.=Ổ cắm này không có điện.|Don't touch the *outlet* with wet hands.=Tay ướt đừng đụng vô ổ điện.",
+"power strip": "Plug the lamp into the *power strip*.=Cắm đèn vô ổ nhiều lỗ đi.|The *power strip* has six outlets.=Ổ này có sáu lỗ cắm.|Never plug a heater into a *power strip*.=Đừng bao giờ cắm máy sưởi vô ổ nhiều lỗ.",
+"zip tie": "Use a *zip tie* to hold the cables together.=Lấy dây rút cột mấy sợi dây điện lại.|Cut the *zip tie* with scissors.=Lấy kéo cắt dây rút đi.|I fixed the fence with *zip ties*.=Tui sửa hàng rào bằng dây rút.",
+"caulk": "The *caulk* around the tub is old.=Keo quanh bồn tắm cũ rồi.|Let the *caulk* dry overnight.=Để keo khô qua đêm.|We need to *caulk* around the window.=Mình phải trám keo quanh cửa sổ.",
+"plug in": "Did you *plug* it *in*?=Bạn cắm điện chưa?|I need to *plug in* my phone.=Tui cần cắm sạc điện thoại.|It won't turn on because it's not *plugged in*.=Nó không lên vì chưa cắm điện.",
+"figure out": "I'll *figure* it *out*.=Để tui tìm cách.|We *figured out* what the noise was.=Tụi tui tìm ra tiếng ồn đó là gì rồi.|I can't *figure out* this remote.=Tui không biết xài cái điều khiển này.",
+"tighten up": "*Tighten up* the screws on this chair.=Siết lại mấy con vít ghế này đi.|Can you *tighten* it *up* a little?=Siết chặt thêm chút được không?|I *tightened up* the loose handle.=Tui siết lại cái tay cầm bị lỏng rồi.",
+"pick up": "Can you *pick up* some milk?=Ghé mua ít sữa được không?|I *picked up* dinner on the way home.=Trên đường về tui ghé mua đồ ăn tối.|I need to *pick up* a few things at Home Depot.=Tui cần ghé Home Depot mua vài món."
+},
+"Nhà hàng": {
+"menu": "Can we see the *menu*, please?=Cho tụi tui xem thực đơn.|Do you have a kids' *menu*?=Có thực đơn cho trẻ em không?|What's good on the *menu*?=Trong thực đơn món nào ngon?",
+"appetizer": "Let's share an *appetizer*.=Mình gọi chung một món khai vị đi.|We'll start with an *appetizer*.=Tụi tui dùng khai vị trước.|The *appetizers* are half off today.=Hôm nay món khai vị giảm nửa giá.",
+"entree": "The *entree* comes with a salad.=Món chính có kèm xà lách.|Which *entree* would you like?=Anh chị dùng món chính nào?|I'm too full to finish my *entree*.=Tui no quá, ăn không hết món chính.",
+"dessert": "Do you want *dessert*?=Có muốn ăn tráng miệng không?|I always save room for *dessert*.=Tui luôn chừa bụng ăn tráng miệng.|What's for *dessert*?=Tráng miệng có món gì?",
+"server": "Our *server* was really friendly.=Người phục vụ bàn mình dễ thương ghê.|Ask the *server* for some water.=Hỏi người phục vụ xin nước đi.|I'm Amy, and I'll be your *server* today.=Tôi là Amy, hôm nay tôi phục vụ bàn mình.",
+"reservation": "I have a *reservation* for seven o'clock.=Tui có đặt bàn lúc 7 giờ.|Do we need a *reservation*?=Có cần đặt bàn trước không?|The *reservation* is under Nguyen.=Bàn đặt tên Nguyen.",
+"tip": "How much should I *tip*?=Tui nên boa bao nhiêu?|Leave a *tip* on the table.=Để tiền boa trên bàn đi.|Is the *tip* included?=Có tính sẵn tiền boa chưa?",
+"bill": "Could we have the *bill*, please?=Cho tụi tui tính tiền.|There's a mistake on the *bill*.=Hóa đơn bị sai chỗ này.|Let me pay the *bill* this time.=Lần này để tui trả.",
+"to go": "Two coffees *to go*, please.=Cho tui hai ly cà phê mang đi.|Can I get a box *to go*?=Cho tui xin cái hộp mang về.|I'd like to order some food *to go*.=Tui muốn đặt đồ ăn mang về.",
+"for here": "Is that *for here* or to go?=Ăn ở đây hay mang về?|It's *for here*, please.=Tui ăn ở đây.|One soup *for here* and one to go.=Một tô ăn đây, một tô mang về.",
+"refill": "Can I get a *refill*?=Cho tui châm thêm nước.|*Refills* are free here.=Ở đây châm thêm miễn phí.|Would you like a *refill* on your coffee?=Anh chị có muốn châm thêm cà phê không?",
+"napkin": "Could you pass me a *napkin*?=Đưa tui miếng khăn giấy được không?|Put your *napkin* on your lap.=Trải khăn lên đùi đi.|We're out of *napkins*.=Hết khăn giấy rồi.",
+"fork": "I dropped my *fork*.=Tui làm rớt nĩa rồi.|Can I get a clean *fork*?=Cho tui xin cái nĩa sạch.|I'd rather use a *fork* than chopsticks.=Tui thích xài nĩa hơn đũa.",
+"spoon": "I need a *spoon* for my soup.=Tui cần cái muỗng ăn canh.|Stir it with a *spoon*.=Lấy muỗng khuấy lên.|This *spoon* is dirty.=Cái muỗng này dơ.",
+"straw": "Can I have a *straw*?=Cho tui xin ống hút.|No *straw* for me, thanks.=Tui không cần ống hút, cảm ơn.|The *straws* are by the lids.=Ống hút ở cạnh mấy cái nắp.",
+"spicy": "Can you make it less *spicy*?=Làm bớt cay được không?|I love *spicy* food.=Tui mê đồ cay.|It's too *spicy* for the kids.=Món này cay quá, tụi nhỏ ăn không được.",
+"mild": "I'll have the *mild* sauce.=Cho tui nước xốt ít cay.|Do you want it *mild* or hot?=Anh chị muốn ít cay hay cay?|The *mild* one is still spicy to me.=Loại ít cay mà tui vẫn thấy cay.",
+"sweet": "This tea is too *sweet*.=Trà này ngọt quá.|I like it a little less *sweet*.=Tui thích bớt ngọt một chút.|These mangoes are really *sweet*.=Mấy trái xoài này ngọt lắm.",
+"sour": "The soup is a little *sour*.=Canh hơi chua.|This milk tastes *sour*.=Sữa này bị chua rồi.|I like sweet and *sour* chicken.=Tui thích gà chua ngọt.",
+"salty": "The fries are too *salty*.=Khoai chiên mặn quá.|It's not *salty* enough.=Chưa đủ mặn.|I try not to eat *salty* food.=Tui ráng không ăn đồ mặn.",
+"well done": "I'd like my steak *well done*.=Cho tui bít tết chín kỹ.|Make sure the burger is *well done*.=Làm bánh burger chín kỹ giùm.|She only eats meat *well done*.=Bà ấy chỉ ăn thịt chín kỹ.",
+"rare": "He likes his steak *rare*.=Ổng thích ăn bít tết tái.|This is too *rare* for me.=Miếng này tái quá, tui ăn không được.|Can you cook it more? It's still *rare*.=Nướng thêm được không? Còn tái quá.",
+"on the side": "Can I get the dressing *on the side*?=Cho tui để riêng nước trộn xà lách.|I'd like the chili *on the side*.=Để ớt riêng giùm tui.|It comes with rice *on the side*.=Món này có cơm để riêng.",
+"split the bill": "Let's *split the bill*.=Mình chia tiền đi.|Can we *split the bill* three ways?=Chia hóa đơn làm ba được không?|We always *split the bill*.=Tụi tui lúc nào cũng chia tiền."
+},
+"Công việc": {
+"shift": "I work the night *shift*.=Tui làm ca đêm.|My *shift* ends at five.=Ca của tui hết lúc 5 giờ.|Can we switch *shifts* on Friday?=Thứ sáu mình đổi ca được không?",
+"overtime": "I worked *overtime* last week.=Tuần rồi tui tăng ca.|Do you pay *overtime*?=Ở đây có trả tiền tăng ca không?|I don't want to do *overtime* today.=Hôm nay tui không muốn tăng ca.",
+"paycheck": "When do I get my *paycheck*?=Chừng nào tui có lương?|My *paycheck* is short this week.=Tuần này lương tui bị thiếu.|The *paycheck* goes straight to my bank.=Lương vô thẳng ngân hàng của tui.",
+"boss": "I need to ask my *boss* first.=Tui phải hỏi sếp trước.|My *boss* is pretty easygoing.=Sếp tui khá dễ chịu.|The *boss* wants to see you.=Sếp muốn gặp bạn.",
+"coworker": "My *coworkers* are really helpful.=Đồng nghiệp tui giúp đỡ nhiều lắm.|I had lunch with a *coworker*.=Tui ăn trưa với đồng nghiệp.|One of my *coworkers* speaks Vietnamese.=Một người làm chung với tui nói tiếng Việt.",
+"break": "I'm going on *break*.=Tui đi nghỉ giải lao đây.|We get a thirty-minute lunch *break*.=Tụi tui được nghỉ trưa 30 phút.|Take a *break*. You look tired.=Nghỉ chút đi, nhìn bạn mệt quá.",
+"day off": "Monday is my *day off*.=Thứ hai là ngày nghỉ của tui.|What are you doing on your *day off*?=Ngày nghỉ bạn làm gì?|I need a *day off* to see the doctor.=Tui cần nghỉ một ngày để đi bác sĩ.",
+"schedule": "Can I see next week's *schedule*?=Cho tui xem lịch làm tuần tới.|My *schedule* changes every week.=Tuần nào lịch của tui cũng đổi.|The *schedule* is on the wall.=Lịch làm dán trên tường.",
+"application": "I filled out an *application* online.=Tui điền đơn xin việc trên mạng rồi.|Can I get a job *application*?=Cho tui xin đơn xin việc.|They called me about my *application*.=Họ gọi tui về đơn xin việc.",
+"interview": "I have a job *interview* tomorrow.=Mai tui đi phỏng vấn xin việc.|How did the *interview* go?=Phỏng vấn sao rồi?|Wear a nice shirt to the *interview*.=Đi phỏng vấn thì mặc áo cho đẹp.",
+"hire": "Are you *hiring* right now?=Ở đây có đang tuyển người không?|They *hired* me on the spot.=Họ nhận tui ngay tại chỗ.|We need to *hire* two more people.=Mình cần tuyển thêm hai người.",
+"quit": "She *quit* her job last month.=Tháng rồi cô ấy nghỉ việc.|I'm thinking about *quitting*.=Tui đang tính nghỉ việc.|Don't *quit* before you find a new job.=Đừng nghỉ trước khi kiếm được việc mới.",
+"promotion": "I got a *promotion*!=Tui được thăng chức rồi!|She's hoping for a *promotion*.=Cô ấy đang mong được thăng chức.|Congratulations on your *promotion*!=Chúc mừng bạn thăng chức!",
+"raise": "I asked my boss for a *raise*.=Tui xin sếp tăng lương.|We got a one-dollar *raise*.=Tụi tui được tăng một đô.|I haven't had a *raise* in two years.=Hai năm rồi tui chưa được tăng lương.",
+"deadline": "The *deadline* is Friday.=Hạn chót là thứ sáu.|We missed the *deadline*.=Tụi tui trễ hạn rồi.|Can we move the *deadline*?=Dời hạn chót được không?",
+"meeting": "I'm in a *meeting*. I'll call you later.=Tui đang họp, lát tui gọi lại.|The *meeting* starts at nine.=Cuộc họp bắt đầu lúc 9 giờ.|That *meeting* was too long.=Cuộc họp đó dài quá.",
+"clock in": "Don't forget to *clock in*.=Đừng quên chấm công nha.|I *clocked in* at eight.=Tui chấm công vào lúc 8 giờ.|You can *clock in* on your phone.=Bạn chấm công bằng điện thoại được.",
+"clock out": "I'm about to *clock out*.=Tui sắp chấm công ra về.|I forgot to *clock out* yesterday.=Hôm qua tui quên chấm công ra.|*Clock out* before you take your lunch.=Chấm công ra rồi hẵng đi ăn trưa.",
+"call in sick": "I had to *call in sick* today.=Hôm nay tui phải gọi báo bệnh.|He *called in sick* again.=Ổng lại báo bệnh nữa.|If you have a fever, *call in sick*.=Bị sốt thì gọi báo nghỉ đi.",
+"fill in": "Can you *fill in* for me tomorrow?=Mai làm thay tui được không?|I'm *filling in* for Amy today.=Hôm nay tui làm thay Amy.|She *filled in* while I was sick.=Cô ấy làm thay lúc tui bệnh.",
+"sign up": "I *signed up* for an English class.=Tui đăng ký học tiếng Anh rồi.|Where do I *sign up*?=Đăng ký ở đâu vậy?|It's free to *sign up*.=Đăng ký miễn phí.",
+"hand in": "*Hand in* your form by Friday.=Nộp đơn trước thứ sáu nha.|I *handed* it *in* this morning.=Sáng nay tui nộp rồi.|Did you *hand in* your time sheet?=Bạn nộp bảng chấm công chưa?",
+"take over": "Can you *take over* for a minute?=Làm thế tui một chút được không?|She'll *take over* when I leave.=Tui đi thì cô ấy làm thay.|His son *took over* the business.=Con trai ổng tiếp quản tiệm rồi.",
+"wrap up": "Let's *wrap up* this meeting.=Mình kết thúc cuộc họp đi.|I'm just *wrapping* things *up* here.=Tui đang làm nốt ở đây.|We *wrapped up* early today.=Hôm nay tụi tui xong sớm."
+},
+"Xe & đường đi": {
+"gas station": "Is there a *gas station* nearby?=Gần đây có trạm xăng không?|Stop at the next *gas station*.=Tới trạm xăng kế thì ghé nha.|The *gas station* on the corner is cheaper.=Trạm xăng ở góc đường rẻ hơn.",
+"fill up": "I need to *fill up* before we go.=Tui phải đổ xăng trước khi đi.|It costs fifty dollars to *fill up*.=Đổ đầy bình hết năm chục đô.|I *filled up* the tank yesterday.=Hôm qua tui đổ đầy bình rồi.",
+"flat tire": "I'm late because I had a *flat tire*.=Tui trễ vì xe bể bánh.|Can you fix a *flat tire*?=Anh vá bánh xe được không?|You've got a *flat tire* in the back.=Bánh sau xe bạn xẹp rồi kìa.",
+"trunk": "Put the bags in the *trunk*.=Bỏ mấy cái túi vô cốp đi.|Can you open the *trunk*?=Mở cốp giùm được không?|There's a spare tire in the *trunk*.=Trong cốp có bánh xe dự phòng.",
+"hood": "Open the *hood*, please.=Mở nắp ca-pô giùm.|Smoke is coming out from under the *hood*.=Khói bốc lên từ dưới nắp ca-pô.|The cat is sleeping on the *hood*.=Con mèo đang ngủ trên nắp ca-pô.",
+"windshield": "There's a crack in my *windshield*.=Kính trước xe tui bị nứt.|I need to clean the *windshield*.=Tui phải lau kính trước.|There's ice on the *windshield*.=Kính trước bị đóng đá.",
+"seat belt": "Put on your *seat belt*.=Thắt dây an toàn vô.|My *seat belt* is stuck.=Dây an toàn của tui bị kẹt.|Is everyone's *seat belt* on?=Mọi người thắt dây an toàn hết chưa?",
+"turn signal": "Use your *turn signal*.=Bật đèn xi nhan lên.|Your *turn signal* is still on.=Đèn xi nhan của bạn còn chớp kìa.|My left *turn signal* is out.=Đèn xi nhan trái của tui bị hư.",
+"freeway": "Take the *freeway*. It's faster.=Đi xa lộ đi, nhanh hơn.|I don't like driving on the *freeway*.=Tui không thích lái trên xa lộ.|There's an accident on the *freeway*.=Trên xa lộ có tai nạn.",
+"exit": "Our *exit* is coming up.=Sắp tới lối ra của mình rồi.|We missed our *exit*.=Mình lỡ lối ra rồi.|Get off at *exit* twelve.=Ra ở lối số 12.",
+"lane": "Get in the right *lane*.=Qua làn bên phải đi.|Stay in your *lane*.=Giữ đúng làn đường.|The left *lane* is closed.=Làn bên trái bị đóng.",
+"traffic": "I'm stuck in *traffic*.=Tui đang bị kẹt xe.|*Traffic* is light on Sundays.=Chủ nhật đường vắng.|Let's leave early to beat the *traffic*.=Đi sớm cho khỏi kẹt xe.",
+"parking lot": "The *parking lot* is full.=Bãi đậu xe hết chỗ rồi.|Meet me in the *parking lot*.=Gặp tui ở bãi đậu xe.|I can't find my car in the *parking lot*.=Tui kiếm không ra xe trong bãi.",
+"ticket": "I got a speeding *ticket*.=Tui bị phạt chạy quá tốc độ.|How do I pay this *ticket*?=Đóng tiền phạt này sao?|You'll get a *ticket* if you park here.=Đậu ở đây là bị phạt đó.",
+"license": "Can I see your driver's *license*?=Cho xem bằng lái.|My *license* expires next month.=Tháng tới bằng lái tui hết hạn.|I'm studying to get my *license*.=Tui đang học để thi bằng lái.",
+"registration": "License and *registration*, please.=Cho xem bằng lái và giấy đăng ký xe.|The *registration* is in the glove box.=Giấy đăng ký xe ở trong hộc xe.|I need to renew my *registration*.=Tui phải gia hạn đăng ký xe.",
+"pull over": "*Pull over* right here.=Tấp vô đây nè.|A cop *pulled* me *over*.=Cảnh sát chặn xe tui lại.|Let's *pull over* and check the map.=Tấp vô coi bản đồ đi.",
+"drop off": "I *drop off* the kids at eight.=Tám giờ tui thả tụi nhỏ ở trường.|Can you *drop* me *off* at the store?=Cho tui xuống ở tiệm được không?|She *dropped* me *off* at home.=Cô ấy chở tui về tới nhà.",
+"pick up": "What time should I *pick* you *up*?=Mấy giờ tui đón bạn?|I have to *pick up* my son from school.=Tui phải đón con trai ở trường.|Thanks for *picking* me *up*.=Cảm ơn đã đón tui.",
+"back up": "*Back up* a little more.=Lùi thêm chút nữa.|Look behind you before you *back up*.=Nhìn phía sau rồi hẵng lùi.|I *backed up* into a pole.=Tui lùi xe đụng cây cột.",
+"slow down": "*Slow down*! There's a school here.=Chạy chậm lại! Ở đây có trường học.|You need to *slow down* in the rain.=Trời mưa phải chạy chậm lại.|Can you *slow down*? I can't follow you.=Nói chậm lại được không? Tui theo không kịp.",
+"oil change": "My car needs an *oil change*.=Xe tui tới lúc thay nhớt rồi.|How much is an *oil change*?=Thay nhớt bao nhiêu tiền?|I just got an *oil change* last month.=Tháng rồi tui mới thay nhớt.",
+"tow truck": "I had to call a *tow truck*.=Tui phải gọi xe kéo.|The *tow truck* is on its way.=Xe kéo đang tới.|The *tow truck* took my car to the shop.=Xe kéo đưa xe tui tới tiệm sửa rồi.",
+"crosswalk": "Use the *crosswalk*. It's safer.=Đi chỗ vạch qua đường cho an toàn.|Stop for people in the *crosswalk*.=Dừng lại cho người đi bộ qua đường.|Wait for the light at the *crosswalk*.=Đợi đèn ở chỗ vạch qua đường."
+},
+"Quần áo": {
+"shirt": "I like your *shirt*.=Áo bạn đẹp ghê.|This *shirt* needs ironing.=Áo này phải ủi.|You have something on your *shirt*.=Áo bạn dính cái gì kìa.",
+"sweater": "Bring a *sweater*. It's cold inside.=Đem theo áo len, bên trong lạnh lắm.|My mom made me this *sweater*.=Mẹ tui đan cho tui áo len này.|This *sweater* is itchy.=Áo len này mặc ngứa quá.",
+"hoodie": "He wears the same *hoodie* every day.=Ngày nào nó cũng mặc cái áo trùm đầu đó.|Can I borrow your *hoodie*?=Cho tui mượn áo hoodie được không?|This *hoodie* is so soft.=Áo hoodie này mềm ghê.",
+"jeans": "These *jeans* are too long.=Quần jean này dài quá.|Can I wear *jeans* to work?=Đi làm mặc quần jean được không?|I need a new pair of *jeans*.=Tui cần cái quần jean mới.",
+"shorts": "It's hot. I'm wearing *shorts*.=Trời nóng, tui mặc quần đùi.|These *shorts* have deep pockets.=Quần đùi này túi sâu lắm.|He wears *shorts* even in winter.=Mùa đông mà nó cũng mặc quần đùi.",
+"socks": "I can't find my other *sock*.=Tui kiếm không ra chiếc vớ kia.|Put on some warm *socks*.=Mang vớ ấm vô.|These *socks* have holes in them.=Đôi vớ này lủng lỗ rồi.",
+"sneakers": "I need comfortable *sneakers* for work.=Tui cần đôi giày êm để đi làm.|Your *sneakers* are untied.=Dây giày bạn tuột kìa.|These *sneakers* were on sale.=Đôi giày này mua lúc giảm giá.",
+"sandals": "I wear *sandals* in the summer.=Mùa hè tui mang dép quai.|My *sandal* broke.=Dép tui bị đứt rồi.|Leave your *sandals* by the door.=Để dép ở cạnh cửa đi.",
+"sleeve": "Roll up your *sleeves*.=Xắn tay áo lên.|The *sleeves* are too short.=Tay áo ngắn quá.|I want a shirt with long *sleeves*.=Tui muốn áo tay dài.",
+"collar": "Fix your *collar*.=Sửa lại cổ áo đi.|The *collar* is too tight.=Cổ áo chật quá.|There's a stain on the *collar*.=Cổ áo dính vết dơ.",
+"zipper": "Your *zipper* is down.=Bạn chưa kéo khóa kìa.|The *zipper* on my bag broke.=Dây kéo túi tui bị hư.|Can you help me with this *zipper*?=Kéo dây kéo giùm tui được không?",
+"button": "I lost a *button*.=Tui bị rớt cái nút áo.|Can you sew on a *button*?=Bạn đơm nút áo được không?|Undo the top *button*.=Mở cái nút trên cùng ra.",
+"pocket": "My keys are in my *pocket*.=Chìa khóa ở trong túi quần tui.|Check your *pockets* before you do laundry.=Coi lại mấy cái túi trước khi giặt.|This dress has *pockets*!=Đầm này có túi nè!",
+"belt": "I need a *belt* with these pants.=Quần này phải có dây nịt.|This *belt* is too big for me.=Dây nịt này rộng quá với tui.|He bought a leather *belt*.=Ổng mua sợi dây nịt da.",
+"hanger": "Put your coat on a *hanger*.=Treo áo khoác lên móc đi.|Do you have any extra *hangers*?=Còn dư cái móc áo nào không?|We're out of *hangers*.=Hết móc áo rồi.",
+"fitting room": "The *fitting rooms* are in the back.=Phòng thử đồ ở phía sau.|Is this *fitting room* open?=Phòng thử này còn trống không?|You can take six items into the *fitting room*.=Được đem sáu món vô phòng thử.",
+"try on": "*Try* it *on* first.=Mặc thử trước đi.|I *tried on* five shirts.=Tui thử năm cái áo rồi.|Do you want to *try on* these shoes?=Muốn thử đôi giày này không?",
+"put on": "*Put on* your shoes. We're leaving.=Mang giày vô, mình đi nè.|She *put* her glasses *on*.=Bà ấy đeo kính vô.|It's cold. *Put* a hat *on*.=Trời lạnh đó, đội nón vô.",
+"take off": "Please *take off* your shoes.=Vui lòng cởi giày ra.|*Take* your jacket *off* and sit down.=Cởi áo khoác ra rồi ngồi đi.|I *took off* my ring to wash my hands.=Tui tháo nhẫn ra để rửa tay.",
+"fold": "Can you *fold* the clothes?=Xếp quần áo giùm được không?|I *fold* the laundry while I watch TV.=Tui vừa coi TV vừa xếp đồ.|*Fold* it in half.=Gấp đôi lại.",
+"laundry": "I'm doing *laundry* today.=Hôm nay tui giặt đồ.|The *laundry* is still wet.=Đồ giặt còn ướt.|There's a pile of *laundry* on the bed.=Có đống đồ giặt trên giường.",
+"detergent": "We're almost out of *detergent*.=Sắp hết bột giặt rồi.|You used too much *detergent*.=Bạn bỏ nhiều bột giặt quá.|This *detergent* smells nice.=Bột giặt này thơm.",
+"dryer": "Put the clothes in the *dryer*.=Bỏ đồ vô máy sấy đi.|My sweater shrank in the *dryer*.=Áo len tui sấy xong bị rút lại.|Clean the lint out of the *dryer*.=Dọn bụi vải trong máy sấy đi.",
+"stain": "How do I get this *stain* out?=Làm sao cho hết vết dơ này?|It's a coffee *stain*.=Vết cà phê đó.|Red wine will *stain* the carpet.=Rượu vang đỏ làm ố thảm đó."
+},
+"Phrasal verbs": {
+"wake up": "I *wake up* at six every day.=Ngày nào tui cũng thức dậy lúc 6 giờ.|*Wake up*! You're going to be late.=Dậy đi! Trễ bây giờ.|The baby *woke* me *up* last night.=Tối qua em bé làm tui thức giấc.",
+"get up": "I don't want to *get up*.=Tui không muốn ra khỏi giường.|He *got up* and made coffee.=Ổng ngồi dậy đi pha cà phê.|It's hard for her to *get up* from the chair.=Bà ấy đứng lên khỏi ghế khó lắm.",
+"turn on": "Can you *turn on* the light?=Bật đèn giùm được không?|*Turn* the heat *on*. It's freezing.=Mở máy sưởi đi, lạnh quá.|I *turned on* the TV to watch the news.=Tui mở TV coi tin tức.",
+"turn off": "*Turn off* the stove before you leave.=Tắt bếp trước khi đi nha.|Did you *turn* the lights *off*?=Bạn tắt đèn chưa?|I forgot to *turn off* the fan.=Tui quên tắt quạt.",
+"look for": "What are you *looking for*?=Bạn đang kiếm gì?|I'm *looking for* my glasses.=Tui đang kiếm cặp kính.|We're *looking for* a new apartment.=Tụi tui đang tìm căn hộ mới.",
+"look after": "I *look after* my grandkids on Mondays.=Thứ hai tui giữ cháu.|Can you *look after* my dog?=Trông con chó giùm tui được không?|You need to *look after* your health.=Bạn phải lo giữ sức khỏe.",
+"give up": "I *give up*. It's too hard.=Tui chịu thua. Khó quá.|He *gave up* smoking last year.=Năm ngoái ổng bỏ thuốc lá.|Keep going. Don't *give up* now.=Tiếp tục đi, đừng bỏ cuộc lúc này.",
+"find out": "How did you *find out*?=Sao bạn biết được vậy?|I'll *find out* and let you know.=Để tui hỏi rồi báo bạn.|We *found out* it was closed.=Tới nơi tụi tui mới biết nó đóng cửa.",
+"come over": "Do you want to *come over* for dinner?=Qua nhà ăn tối không?|My sister *came over* last night.=Tối qua chị tui qua chơi.|Can I *come over* later?=Lát nữa tui qua được không?",
+"go over": "Let's *go over* the plan again.=Mình xem lại kế hoạch lần nữa đi.|The doctor *went over* my test results.=Bác sĩ giải thích kết quả xét nghiệm cho tui.|Can you *go over* this form with me?=Xem cái đơn này chung với tui được không?",
+"run into": "Guess who I *ran into* today!=Đoán xem hôm nay tui gặp ai!|I always *run into* her at Costco.=Đi Costco là tui hay gặp bả.|We *ran into* a problem.=Tụi tui gặp trục trặc.",
+"set up": "Can you help me *set up* my phone?=Cài đặt điện thoại giùm tui được không?|He *set up* the TV in ten minutes.=Mười phút là ổng lắp xong TV.|I'd like to *set up* an appointment.=Tui muốn đặt một cuộc hẹn.",
+"work out": "I *work out* three times a week.=Tui tập thể dục ba lần một tuần.|She *works out* at the gym.=Cô ấy tập ở phòng gym.|Don't worry, it'll all *work out*.=Đừng lo, rồi sẽ ổn thôi.",
+"calm down": "*Calm down* and tell me what happened.=Bình tĩnh kể tui nghe chuyện gì.|He needs a minute to *calm down*.=Ổng cần chút thời gian để bình tĩnh lại.|Tea helps me *calm down*.=Uống trà giúp tui bình tĩnh.",
+"hold on": "*Hold on*, I'm coming.=Chờ chút, tui tới liền.|Can you *hold on* for a minute?=Bạn giữ máy một chút được không?|*Hold on* to the rail.=Vịn tay vô lan can.",
+"call back": "Can I *call* you *back*?=Tui gọi lại cho bạn sau được không?|She never *called* me *back*.=Cô ấy không gọi lại cho tui.|Please *call back* after nine.=Vui lòng gọi lại sau 9 giờ.",
+"show up": "He didn't *show up* for work.=Ổng không tới làm.|She *showed up* an hour late.=Cô ấy tới trễ một tiếng.|Nobody *showed up* to the meeting.=Không ai tới họp hết.",
+"grow up": "I *grew up* in Vietnam.=Tui lớn lên ở Việt Nam.|Kids *grow up* so fast.=Con nít lớn nhanh ghê.|What do you want to be when you *grow up*?=Lớn lên con muốn làm gì?",
+"break down": "My car *broke down* on the freeway.=Xe tui chết máy trên xa lộ.|The washer *broke down* again.=Máy giặt lại hư nữa rồi.|Old cars *break down* a lot.=Xe cũ hay hư lắm.",
+"bring up": "Don't *bring* that *up* at dinner.=Đừng nhắc chuyện đó lúc ăn tối.|She *brought up* a good point.=Cô ấy nêu ra một ý hay.|I'll *bring* it *up* with my boss.=Tui sẽ nói chuyện đó với sếp.",
+"put off": "Stop *putting* it *off*.=Đừng có hoãn hoài nữa.|They *put off* the party until Sunday.=Họ dời tiệc qua chủ nhật.|I keep *putting off* my dentist appointment.=Tui cứ hoãn đi nha sĩ hoài.",
+"fill out": "I need help *filling out* this form.=Tui cần người giúp điền đơn này.|*Fill* this *out* and sign here.=Điền vô đây rồi ký chỗ này.|I already *filled out* the paperwork.=Tui điền giấy tờ xong rồi.",
+"check on": "I'll go *check on* the baby.=Để tui đi coi em bé.|Can you *check on* the rice?=Coi chừng nồi cơm giùm được không?|She *checks on* her parents every day.=Ngày nào cô ấy cũng ghé coi ba mẹ.",
+"throw away": "Don't *throw* that *away*!=Đừng vứt cái đó!|I *threw away* the old shoes.=Tui vứt đôi giày cũ rồi.|You can *throw* it *away* over there.=Bạn vứt ở đằng kia được."
+}
+};
+const exOf={};for(const t in EX)for(const[e,v]of D[t].w)if(EX[t][e])exOf[e+'|'+v]=EX[t][e].split('|').map(x=>x.split('='));
 const $=i=>document.getElementById(i),get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let done=get('done',{}),fav=get('fav',{}),sex=get('sex','f'),vn=get('voice',''),rate=get('rate',.95),t=get('topic','Chào hỏi'),tab=0,m=0,i=0;
 const synth=window.speechSynthesis,F=/samantha|ava|allison|nicky|susan|joelle|noelle|zoe|aria|jenny|zira|female/i,M=/aaron|alex|evan|nathan|tom\b|fred|guy|david|mark|\bmale/i;
@@ -890,12 +1139,13 @@ const norm=x=>x.toLowerCase().replace(/’/g,"'").replace(/[^a-z' ]/g,'').split(
 function score(a,g){const l=norm(g);let n=0;const h=a.split(' ').map(w=>{const j=l.indexOf(norm(w)[0]);if(j<0)return'<mark>'+w+'</mark>';l.splice(j,1);n++;return w}).join(' ');return{h,p:Math.round(n/norm(a).length*100)}}
 function mark(k){done[k]=1;put('done',done)}
 function listen(a,o){const R=window.SpeechRecognition||window.webkitSpeechRecognition,no='Micro không dùng được. Bạn nghe rồi nói đuổi theo nha.';if(!R){o.textContent=no;return}const r=new R();r.lang='en-US';o.textContent='Đang nghe…';r.onresult=e=>{const s=score(a,e.results[0][0].transcript);o.innerHTML='Khớp '+s.p+'%: '+s.h;if(s.p>=80)mark(a)};r.onerror=()=>o.textContent=no;try{r.start()}catch(e){o.textContent=no}}
-function go(d){i+=d;if(synth)synth.cancel();draw()}
+function go(d){i+=d;if(synth)synth.cancel();draw();scrollTo(0,0)}
 function pill(n,max){el('div','<span>'+t+' '+n+'/'+max+'</span><progress max="'+max+'" value="'+n+'"></progress>','pill')}
 function card(list,isFav){if(!list.length){el('div','Chưa lưu từ nào. Bấm hình trái tim ở thẻ từ để lưu.','hero');return}i=(i+list.length)%list.length;const[en,vi]=list[i];pill(i+1,list.length);
 el('div',ART(en,vi)+'<div class="en">'+en+'</div>'+(IPA[en]?'<div>/'+IPA[en]+'/</div>':'')+'<div>'+vi+'</div>','hero');const r=el('div','','row five');
 btn('‹ Trước',()=>go(-1),r);btn(IC.sound,()=>say(en),r).setAttribute('aria-label','Nghe');btn(IC.slow,()=>say(en,.6),r).setAttribute('aria-label','Nghe chậm');
-const hb=btn(IC.heart,()=>{if(fav[en])delete fav[en];else fav[en]=vi;put('fav',fav);draw()},r);hb.className=fav[en]?'on':'';hb.setAttribute('aria-label',fav[en]?'Bỏ lưu':'Lưu từ');btn('Tiếp ›',()=>go(1),r)}
+const hb=btn(IC.heart,()=>{if(fav[en])delete fav[en];else fav[en]=vi;put('fav',fav);draw()},r);hb.className=fav[en]?'on':'';hb.setAttribute('aria-label',fav[en]?'Bỏ lưu':'Lưu từ');btn('Tiếp ›',()=>go(1),r);
+const x=exOf[en+'|'+vi];if(x){el('h3','Ví dụ, bấm vào câu để nghe','exh');const b=el('div','','exs');x.forEach(([a,v])=>{const q=a.replace(/\*/g,'');btn(IC.sound+'<span><span lang="en">'+a.replace(/\*(.+?)\*/g,'<b>$1</b>')+'</span><small>'+v+'</small></span>',()=>say(q),b)})}}
 function practice(){const r=el('div','','row');['Nói theo','Chính tả','Đóng vai'].forEach((n,k)=>btn(n,()=>{m=k;i=0;draw()},r,k===m));
 const list=D[t][m===2?'d':'s'];i=(i+list.length)%list.length;const[en,vi]=list[i],me=m===2&&i%2,hide=m===1||me;pill(i+1,list.length);
 el('div',ART(en,vi)+(hide?'<div class="en s">'+(me?vi:'Nghe rồi gõ lại')+'</div>'+(me?'<div>Tới lượt bạn, nói bằng tiếng Anh</div>':''):'<div class="en s">'+en+'</div><div>'+vi+'</div>'),'hero');
