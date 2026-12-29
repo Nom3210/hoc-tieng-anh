@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Học tiếng Anh">
+<title>Nói như người Mỹ</title>
+<meta name="claude:search" content="App luyện nghe nói tiếng Anh Mỹ cho người Việt. Nghe và nói theo, nghe chép chính tả, thẻ từ vựng đồ gia dụng và phrasal verb, hội thoại đóng vai.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Overpass:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef2f1;--card:#fff;--ink:#132824;--mute:#546964;--sign:#00664f;--on:#fff;--hi:#f5c518;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1a18;--card:#182825;--ink:#e7f0ee;--mute:#99afaa;--sign:#2bb38e;--on:#06201a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1a18;--card:#182825;--ink:#e7f0ee;--mute:#99afaa;--sign:#2bb38e;--on:#06201a}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",sans-serif}
+main{max-width:34rem;margin:auto;padding:16px}
+h1{font:800 1.7rem/1.2 Overpass,sans-serif;margin:4px 0 12px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+button,select,input{font:inherit;border-radius:8px;border:2px solid var(--sign);background:var(--card);color:var(--ink);padding:7px 12px}
+button{cursor:pointer}button[aria-pressed=true],.go{background:var(--sign);color:var(--on)}
+select,input{width:100%;box-sizing:border-box}
+.sign{background:var(--sign);color:var(--on);border-radius:14px;padding:6px;margin:14px 0}
+.sign div{border:2px solid var(--on);border-radius:10px;padding:22px 16px;text-align:center}
+.en{font:700 1.5rem/1.35 Overpass,sans-serif}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.mute{color:var(--mute)}html{font-size:112%}html.big{font-size:137%}body{font-size:1rem}button{min-height:52px;font-weight:600}#tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}#tiles button{min-height:96px;font-size:1.05rem}#modes{display:grid;grid-template-columns:1fr 1fr}.row button{flex:1 1 8rem}[hidden]{display:none!important}summary{cursor:pointer;font-weight:600;padding:12px 0}mark{background:var(--hi);color:#111;border-radius:3px}
+</style></head><body><main>
+<h1>Nói như người Mỹ</h1>
+<button id="size">Chữ to / nhỏ</button>
+<section id="home"><p>Ba mẹ muốn học bài nào? Bấm vào ô bên dưới.</p><div id="tiles"></div>
+<details><summary>Cài lên iPhone hoặc iPad</summary><p>1. Mở app này bằng Safari.<br>2. Bấm nút Chia sẻ (ô vuông có mũi tên đi lên).<br>3. Chọn “Thêm vào MH chính” (Add to Home Screen), rồi bấm “Thêm”.</p></details>
+<details><summary>Cách học</summary><p>Bấm “Nghe”, nghe 2–3 lần, rồi nói theo thật to. Mỗi ngày 10 phút là được. Nếu không nghe thấy tiếng, hãy tăng âm lượng.</p></details></section>
+<section id="lesson" hidden><div class="row"><button id="back">Về trang chính</button></div><h2 id="name"></h2><nav id="modes"></nav>
+<div id="view" aria-live="polite"></div></section>
+<p class="mute" id="count"></p>
+</main>
+<script>
+const P=s=>s.trim().split('\n').map(l=>l.split('|'));
+const D={
+"Chào hỏi":{w:P(`hello|xin chào
+thank you|cảm ơn
+sorry|xin lỗi
+please|làm ơn
+excuse me|xin phép, cho hỏi
+goodbye|tạm biệt`),
+s:P(`How are you doing?|Bạn khỏe không?
+I'm doing good, thanks.|Tôi khỏe, cảm ơn.
+Could you say that again?|Bạn nói lại được không?
+Please speak slowly.|Làm ơn nói chậm thôi.
+Have a good one!|Chúc một ngày vui!`),
+d:P(`Hi, how's it going?|Chào, dạo này sao rồi?
+Pretty good. How about you?|Cũng tốt. Còn bạn?
+Not bad, thanks.|Không tệ, cảm ơn.
+See you later.|Hẹn gặp lại.`)},
+"Đi chợ":{w:P(`cart|xe đẩy
+aisle|lối đi, dãy hàng
+receipt|hóa đơn
+cash|tiền mặt
+on sale|đang giảm giá
+check out|tính tiền`),
+s:P(`Where can I find the rice?|Gạo ở đâu vậy?
+How much is this?|Cái này bao nhiêu?
+Is this on sale?|Cái này có giảm giá không?
+Can I pay with cash?|Tôi trả tiền mặt được không?
+Can I get a receipt?|Cho tôi xin hóa đơn.`),
+d:P(`Did you find everything okay?|Anh chị tìm đủ đồ chưa?
+Yes, I did. Thank you.|Đủ rồi. Cảm ơn.
+Do you need a bag?|Có cần túi không?
+Yes, please.|Có, cho tôi một cái.`)},
+"Bác sĩ & khẩn cấp":{w:P(`appointment|cuộc hẹn
+prescription|toa thuốc
+allergic|bị dị ứng
+dizzy|chóng mặt
+chest pain|đau ngực
+interpreter|thông dịch viên`),
+s:P(`Call nine one one, please.|Làm ơn gọi 911.
+I need a Vietnamese interpreter.|Tôi cần thông dịch viên tiếng Việt.
+I'm allergic to this medicine.|Tôi dị ứng thuốc này.
+I have chest pain.|Tôi bị đau ngực.
+I have an appointment.|Tôi có hẹn.`),
+d:P(`What brings you in today?|Hôm nay bác bị sao?
+I've been feeling dizzy.|Tôi bị chóng mặt.
+How long has this been going on?|Bị vậy bao lâu rồi?
+For about two days.|Khoảng hai ngày.`)},
+"Bếp":{w:P(`dish rack|kệ úp chén
+sink strainer|lưới lọc rác bồn rửa
+trivet|miếng lót nồi nóng
+oven mitt|găng tay cách nhiệt
+wipe down|lau sạch bề mặt
+rinse off|rửa trôi bằng nước
+put away|cất đi
+run out of|dùng hết`),
+s:P(`Can you wipe down the counter?|Bạn lau mặt bếp được không?
+We're running out of dish soap.|Mình sắp hết nước rửa chén rồi.
+Just rinse it off real quick.|Tráng sơ cái đó đi.
+I'll put the dishes away.|Để tui cất chén đĩa.
+Could you take out the trash?|Bạn đi đổ rác được không?`),
+d:P(`Hey, the kitchen sink is clogged.|Ê, bồn rửa bị nghẹt rồi.
+Did you check the strainer?|Bạn coi cái lưới lọc chưa?
+Yeah, it's full of food scraps.|Rồi, đầy vụn thức ăn.
+Take it out and rinse it off.|Lấy ra rửa đi.`)},
+"Bình giữ nhiệt":{w:P(`stopper|nút vặn bên trong
+gasket|gioăng làm kín
+lid|nắp đậy
+leak out|rò ra ngoài
+screw on|vặn vào
+unscrew|vặn ra
+take apart|tháo rời
+worn out|bị mòn, cũ`),
+s:P(`The stopper won't screw on all the way.|Cái nút không vặn vào hết được.
+My thermos keeps leaking.|Bình giữ nhiệt của tui cứ bị rỉ.
+I think the gasket is worn out.|Chắc gioăng bị mòn rồi.
+Did you screw the lid on tight?|Bạn vặn nắp chặt chưa?
+You have to take it apart to clean it.|Phải tháo ra mới rửa được.`),
+d:P(`Ugh, my bag is all wet.|Trời, túi tui ướt hết rồi.
+Did your thermos leak?|Bình của bạn bị rỉ hả?
+I guess I didn't screw the stopper on.|Chắc tui quên vặn cái nút.
+Check the gasket too, just in case.|Coi luôn cái gioăng cho chắc.`)},
+"Phòng tắm":{w:P(`toilet flapper|van cao su trong két nước
+plunger|cây thông bồn cầu
+hair catcher|lưới chặn tóc
+shower head|đầu vòi sen
+clog up|làm nghẹt
+hang up|treo lên
+clean out|dọn sạch bên trong
+dry off|lau khô người`),
+s:P(`The toilet keeps running.|Bồn cầu cứ chảy nước hoài.
+Where's the plunger?|Cây thông cầu đâu rồi?
+Hair is clogging up the drain.|Tóc làm nghẹt cống rồi.
+Hang up your towel, please.|Treo khăn lên giùm.
+I need to clean out the medicine cabinet.|Tui cần dọn tủ thuốc.`),
+d:P(`Do you hear that? The toilet's still running.|Nghe không? Bồn cầu vẫn chảy.
+Jiggle the handle.|Lắc cái tay gạt thử.
+I did. It didn't help.|Làm rồi, không được.
+Then we probably need a new flapper.|Vậy chắc phải thay cái van.`)},
+"Sửa đồ trong nhà":{w:P(`outlet|ổ cắm điện
+power strip|ổ cắm nhiều lỗ
+zip tie|dây rút
+caulk|keo trám khe
+plug in|cắm điện
+figure out|tìm ra cách
+tighten up|siết chặt
+pick up|ghé mua`),
+s:P(`Can you plug this in for me?|Cắm cái này giùm tui.
+I can't figure out what's wrong.|Tui không biết nó bị gì.
+Let me tighten up that screw.|Để tui siết con vít đó.
+I'll pick up some caulk on the way home.|Trên đường về tui mua keo.
+Do we have any zip ties?|Nhà mình có dây rút không?`),
+d:P(`Excuse me, where can I find wall anchors?|Cho hỏi tắc kê ở đâu?
+Aisle twelve, next to the screws.|Dãy 12, cạnh chỗ bán vít.
+Which size do I need?|Tui cần cỡ nào?
+What are you trying to hang up?|Bạn định treo cái gì?`)}};
+const $=i=>document.getElementById(i),M=["Nghe & nói theo","Chép chính tả","Thẻ từ","Đóng vai"];
+let t=Object.keys(D)[0],m=0,i=0,flip=false,done={};
+try{done=JSON.parse(localStorage.getItem('done'))||{}}catch(e){}
+const synth=window.speechSynthesis;
+function say(x,r=1){if(!synth)return;synth.cancel();const u=new SpeechSynthesisUtterance(x);u.lang='en-US';u.rate=r;const v=synth.getVoices().find(v=>v.lang.replace('_','-')==='en-US');if(v)u.voice=v;synth.speak(u)}
+const norm=x=>x.toLowerCase().replace(/[’]/g,"'").replace(/[^a-z' ]/g,'').split(/\s+/).filter(Boolean);
+function score(target,got){const g=norm(got);let n=0;const h=target.split(' ').map(w=>{const k=norm(w)[0],j=g.indexOf(k);if(j>-1){g.splice(j,1);n++;return w}return '<mark>'+w+'</mark>'}).join(' ');return{h,p:Math.round(n/norm(target).length*100)}}
+function mark(k){done[k]=1;try{localStorage.setItem('done',JSON.stringify(done))}catch(e){}count()}
+function count(){$('count').textContent='Bạn đã luyện đạt '+Object.keys(done).length+' câu.'}
+function btn(label,fn,cls){const b=document.createElement('button');b.textContent=label;b.onclick=fn;if(cls)b.className=cls;return b}
+function row(...b){const r=document.createElement('div');r.className='row';r.append(...b);$('view').append(r)}
+function sign(h){$('view').innerHTML='<div class="sign"><div>'+h+'</div></div>'}
+function note(){const p=document.createElement('p');p.id='out';$('view').append(p)}
+function listen(target){const R=window.SpeechRecognition||window.webkitSpeechRecognition,o=$('out'),no='Micro không dùng được ở đây. Bạn bấm Nghe, nói đuổi theo, rồi dùng app ghi âm của điện thoại để tự so.';
+if(!R){o.textContent=no;return}const r=new R();r.lang='en-US';o.textContent='Đang nghe, bạn nói đi…';
+let got=false;r.onresult=e=>{got=true;const x=e.results[0][0].transcript,s=score(target,x);o.innerHTML='Khớp '+s.p+'%: '+s.h+'<br><span class="mute"></span>';o.querySelector('span').textContent='Máy nghe được: '+x;if(s.p>=80)mark(target)};
+r.onerror=()=>{got=true;o.textContent=no};r.onend=()=>{if(!got)o.textContent='Chưa nghe thấy gì, bạn thử lại.'};try{r.start()}catch(e){o.textContent=no}}
+function draw(){[...$('modes').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===m));
+const list=D[t][['s','s','w','d'][m]];i=(i+list.length)%list.length;const[en,vi]=list[i];
+const play=[btn('Nghe',()=>say(en),'go'),btn('Nghe chậm',()=>say(en,.65))];
+const nav=[btn('Câu trước',()=>go(-1)),btn('Câu tiếp',()=>go(1))];
+if(m===0){sign('<div class="en" style="border:0;padding:0">'+en+'</div>'+vi);row(...play,btn('Nói thử',()=>listen(en)));note()}
+if(m===1){sign('Nghe rồi gõ lại câu bạn nghe được');row(...play);const f=document.createElement('input');f.placeholder='Gõ tiếng Anh ở đây';f.autocomplete='off';f.spellcheck=false;$('view').append(f);
+row(btn('Kiểm tra',()=>{const s=score(en,f.value);$('out').innerHTML='Đúng '+s.p+'%: '+s.h+'<br>'+vi;if(s.p===100)mark(en)}));note()}
+if(m===2){sign('<div class="en" style="border:0;padding:0">'+(flip?en:vi)+'</div>'+(flip?vi:'Nói tiếng Anh trước khi lật'));row(btn('Lật thẻ',()=>{flip=!flip;draw();if(flip)say(en)},'go'),...play.slice(1))}
+if(m===3){const me=i%2;sign((me?'Tới lượt bạn (vai B): nói câu này bằng tiếng Anh<br><b>'+vi+'</b>':'Vai A nói, bạn nghe<div class="en" style="border:0;padding:0">'+en+'</div>'+vi));
+if(me){row(btn('Nói thử',()=>listen(en),'go'),btn('Xem và nghe đáp án',()=>{$('out').textContent=en;say(en)}))}else row(...play);note()}
+row(...nav);const p=document.createElement('div');p.className='mute';p.textContent=(i+1)+' / '+list.length;$('view').append(p)}
+function go(d){i+=d;flip=false;if(synth)synth.cancel();draw()}
+function show(on){$('home').hidden=on;$('lesson').hidden=!on;if(synth)synth.cancel();scrollTo(0,0)}
+Object.keys(D).forEach(k=>$('tiles').append(btn(k,()=>{t=k;m=0;i=0;flip=false;$('name').textContent=k;show(true);draw()})));
+$('back').onclick=()=>show(false);
+let big=false;try{big=localStorage.getItem('big')==='1'}catch(e){}
+document.documentElement.classList.toggle('big',big);
+$('size').onclick=()=>{big=document.documentElement.classList.toggle('big');try{localStorage.setItem('big',big?'1':'0')}catch(e){}};
+M.forEach((n,k)=>$('modes').append(btn(n,()=>{m=k;i=0;flip=false;draw()})));
+count();
+</script></body></html>
